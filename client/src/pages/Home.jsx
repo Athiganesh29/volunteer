@@ -96,7 +96,7 @@ const Home = () => {
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 animate-fade-up">
-              Health &amp; Care Support Through{" "}
+              Health &amp; Care  Through{" "}
               <span className="text-primary-300">Trusted Volunteers</span>
             </h1>
 
