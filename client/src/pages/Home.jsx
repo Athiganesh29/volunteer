@@ -101,7 +101,7 @@ const Home = () => {
             </h1>
 
             <p className="text-lg sm:text-xl text-primary-100/90 mb-10 leading-relaxed max-w-2xl animate-fade-up" style={{ animationDelay: "0.1s" }}>
-              Connect with verified nearby volunteers for medicine delivery, hospital assistance,
+              nearby volunteers for medicine delivery, hospital assistance,
              help, and daily care services secured with OTP authentication.
             </p>
 
