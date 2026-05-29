@@ -92,7 +92,7 @@ const Home = () => {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-primary-100 text-xs font-semibold mb-6 animate-fade-in">
               <HiHeart className="text-rose-400 animate-pulse" />
-              Healthcare Volunteer Network
+              Healthcare 
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 animate-fade-up">
