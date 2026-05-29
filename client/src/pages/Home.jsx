@@ -92,17 +92,17 @@ const Home = () => {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-primary-100 text-xs font-semibold mb-6 animate-fade-in">
               <HiHeart className="text-rose-400 animate-pulse" />
-              Trusted Healthcare Volunteer Network
+              Healthcare 
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 animate-fade-up">
-              Health &amp; Care Support Through{" "}
+              Health &amp; Care  Through{" "}
               <span className="text-primary-300">Trusted Volunteers</span>
             </h1>
 
             <p className="text-lg sm:text-xl text-primary-100/90 mb-10 leading-relaxed max-w-2xl animate-fade-up" style={{ animationDelay: "0.1s" }}>
-              Connect with verified nearby volunteers for medicine delivery, hospital assistance,
-              emergency help, and daily care services secured with OTP authentication.
+              nearby volunteers for medicine delivery, hospital assistance,
+             help, and daily care services secured with OTP authentication.
             </p>
 
             <div className="flex flex-wrap gap-3 animate-fade-up" style={{ animationDelay: "0.2s" }}>
