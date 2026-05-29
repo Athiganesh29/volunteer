@@ -1,10 +1,13 @@
 pipeline {
 agent any
+
+```
 stages {
 
     stage('Checkout') {
         steps {
             git branch: 'main',
+                credentialsId: 'git',
                 url: 'git@github.com:Athiganesh29/volunteer.git'
         }
     }
@@ -18,6 +21,14 @@ stages {
         }
     }
 
+    stage('Deploy Frontend') {
+        steps { 
+               sh 'rm -rf /mnt/d/volunteer/client/dist/*'
+               sh 'cp -r client/dist/* /mnt/d/volunteer/client/dist/'
+            
+        }
+    }
+
     stage('Backend Install') {
         steps {
             dir('server') {
@@ -28,28 +39,20 @@ stages {
 
     stage('Restart Backend') {
         steps {
-            sh 'pm2 start server/server.js --name volunteer-backend'
-            sh 'pm2 list'
-        }
-    }
-
-    stage('Reload Nginx') {
-        steps {
-            sh 'sudo nginx -t'
-            sh 'sudo systemctl reload nginx'
+            sh 'pm2 restart volunteer-backend'
         }
     }
 }
 
 post {
     success {
-        echo 'Deployment Successful'
+        echo 'CI/CD Pipeline Successful'
     }
 
     failure {
-        echo 'Deployment Failed'
+        echo 'CI/CD Pipeline Failed'
     }
 }
-
+```
 
 }
