@@ -5,42 +5,48 @@ stages {
     stage('Checkout') {
         steps {
             git branch: 'main',
-                credentialsId: 'git',
                 url: 'git@github.com:Athiganesh29/volunteer.git'
         }
     }
 
-    stage('Install Dependencies') {
+    stage('Frontend Build') {
         steps {
             dir('client') {
                 sh 'npm install'
-            }
-        }
-    }
-
-    stage('Build') {
-        steps {
-            dir('client') {
                 sh 'npm run build'
             }
         }
     }
 
-    stage('Test') {
+    stage('Backend Install') {
         steps {
-            echo 'Running tests...'
-            // sh 'npm test -- --watchAll=false'
+            dir('server') {
+                sh 'npm install'
+            }
+        }
+    }
+
+    stage('Restart Backend') {
+        steps {
+            sh 'pm2 start server.js --name volunteer-backend'
+        }
+    }
+
+    stage('Reload Nginx') {
+        steps {
+            sh 'sudo nginx -t'
+            sh 'sudo systemctl reload nginx'
         }
     }
 }
 
 post {
     success {
-        echo 'CI Pipeline Successful'
+        echo 'Deployment Successful'
     }
 
     failure {
-        echo 'CI Pipeline Failed'
+        echo 'Deployment Failed'
     }
 }
 
