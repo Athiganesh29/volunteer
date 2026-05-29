@@ -26,20 +26,12 @@ stages {
             
         }
     }
-
-    stage('Backend Install') {
-        steps {
-            dir('server') {
-                sh 'npm install'
-            }
-        }
-    }
-
-    stage('Restart Backend') {
-        steps {
-            sh 'pm2 restart volunteer-backend'
-        }
-    }
+    // stage('Restart Backend') {
+    //     steps {
+    //         sh 'pm2 list '
+    //         sh 'pm2 '
+    //     }
+    // }
 }
 
 post {
