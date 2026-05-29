@@ -29,6 +29,7 @@ stages {
     stage('Restart Backend') {
         steps {
             sh 'pm2 start server.js --name volunteer-backend'
+            sh 'pm2 list'
         }
     }
 
