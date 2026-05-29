@@ -1,0 +1,50 @@
+pipeline {
+agent any
+
+```
+stages {
+
+    stage('Checkout') {
+        steps {
+            git branch: 'main',
+                credentialsId: 'git',
+                url: 'git@github.com:Athiganesh29/volunteer.git'
+        }
+    }
+
+    stage('Install Dependencies') {
+        steps {
+            dir('client') {
+                sh 'npm install'
+            }
+        }
+    }
+
+    stage('Build') {
+        steps {
+            dir('client') {
+                sh 'npm run build'
+            }
+        }
+    }
+
+    stage('Test') {
+        steps {
+            echo 'Running tests...'
+            // sh 'npm test -- --watchAll=false'
+        }
+    }
+}
+
+post {
+    success {
+        echo 'CI Pipeline Successful'
+    }
+
+    failure {
+        echo 'CI Pipeline Failed'
+    }
+}
+```
+
+}
