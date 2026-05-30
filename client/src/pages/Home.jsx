@@ -170,7 +170,7 @@ const Home = () => {
             <p className="text-primary-600 text-sm font-semibold uppercase tracking-widest mb-3">Platform Features</p>
             <h2 className="section-title mb-4">Built for Reliability &amp; Trust</h2>
             <p className="section-subtitle max-w-2xl mx-auto">
-              Every feature is engineered to ensure fast, secure, and dependable healthcare volunteer coordination.
+              Every feature is engiaaaaaaaaaaaaaddddddddddddddddddddddddddddddddddddddddeer coordination.
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
