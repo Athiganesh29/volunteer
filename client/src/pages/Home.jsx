@@ -1,72 +1,62 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import {
-  HiShieldCheck, HiLocationMarker, HiClock, HiStar,
-  HiRefresh, HiBell, HiArrowRight, HiCheckCircle,
-  HiUserGroup, HiHeart, HiLightningBolt,
-} from "react-icons/hi";
+import { HiArrowRight, HiArrowUpRight } from "react-icons/hi2";
 
 const stats = [
-  { value: "500+", label: "Active Volunteers", icon: HiUserGroup,     color: "text-primary-600" },
-  { value: "2k+",  label: "Requests Served",   icon: HiCheckCircle,   color: "text-emerald-500" },
-  { value: "98%",  label: "Satisfaction Rate",  icon: HiStar,          color: "text-amber-500"   },
-  { value: "24/7", label: "Emergency Support",  icon: HiLightningBolt, color: "text-rose-500"    },
+  { value: "500+", label: "Verified volunteers" },
+  { value: "2,000+", label: "Requests served" },
+  { value: "98%", label: "Satisfaction rate" },
+  { value: "24/7", label: "Emergency support" },
 ];
 
 const features = [
-  { icon: HiShieldCheck,    title: "OTP Secure Login",      desc: "Server-generated OTP authentication prevents unauthorized access and credential theft.",   color: "bg-primary-50 text-primary-600" },
-  { icon: HiLocationMarker, title: "GeoSpatial Matching",   desc: "Automatically find nearby verified volunteers using MongoDB 2dsphere geolocation indexing.", color: "bg-emerald-50 text-emerald-600" },
-  { icon: HiClock,          title: "Priority Scheduling",   desc: "Emergency requests are processed first with intelligent priority-weight queue scheduling.",   color: "bg-rose-50 text-rose-600" },
-  { icon: HiStar,           title: "Trust Score System",    desc: "Dynamic trust scores rank volunteers based on completions, ratings, and reliability.",        color: "bg-amber-50 text-amber-600" },
-  { icon: HiRefresh,        title: "Recurring Services",    desc: "Schedule weekly grocery support or monthly medicine delivery automatically via cron jobs.",    color: "bg-purple-50 text-purple-600" },
-  { icon: HiBell,           title: "Smart Notifications",   desc: "Real-time alerts for emergencies, task updates, and recurring reminders.",                    color: "bg-cyan-50 text-cyan-600" },
+  { k: "01", title: "OTP-secure access", desc: "Server-generated one-time passcodes replace passwords, removing the most common vector for account takeover." },
+  { k: "02", title: "Geospatial matching", desc: "Requests are matched to the nearest verified volunteer using MongoDB 2dsphere geolocation indexing." },
+  { k: "03", title: "Priority scheduling", desc: "Emergencies move to the front through an intelligent priority-weighted queue — help when minutes matter." },
+  { k: "04", title: "Trust scoring", desc: "Dynamic scores rank volunteers by completions, ratings and reliability, surfacing the most dependable help." },
+  { k: "05", title: "Recurring care", desc: "Schedule weekly groceries or monthly medicine delivery once; cron jobs handle the rest automatically." },
+  { k: "06", title: "Quiet notifications", desc: "Calm, real-time alerts for emergencies, status changes and reminders — informative, never noisy." },
 ];
 
 const steps = [
-  { num: "01", title: "Register & Verify",  desc: "Create your account and verify identity with OTP-based secure authentication." },
-  { num: "02", title: "Create Request",     desc: "Raise a service request for medicine, hospital, grocery, or emergency help with priority." },
-  { num: "03", title: "Get Matched",        desc: "The system finds the nearest verified volunteer automatically using geolocation." },
-  { num: "04", title: "Track & Review",     desc: "Follow progress in real-time and leave a rating once the task is completed." },
+  { num: "01", title: "Register & verify", desc: "Create an account and confirm your identity with OTP-based secure authentication." },
+  { num: "02", title: "Create a request", desc: "Raise a request for medicine, hospital, grocery or emergency help, and set its priority." },
+  { num: "03", title: "Get matched", desc: "The system finds and assigns the nearest verified volunteer using live geolocation." },
+  { num: "04", title: "Track & review", desc: "Follow progress in real time, then leave a rating once the task is complete." },
 ];
 
 const roles = [
   {
-    label: "User",
-    gradient: "from-primary-500 to-primary-700",
-    light: "bg-primary-50 border-primary-100",
-    heading: "text-primary-700",
+    label: "For those in need",
+    role: "User",
     items: [
-      "Create & prioritize service requests",
-      "Set Normal, Urgent, or Emergency priority",
-      "Track request status in real-time",
-      "Give ratings & feedback after completion",
-      "Schedule recurring medicine / grocery services",
+      "Create & prioritise service requests",
+      "Set Normal, Urgent or Emergency priority",
+      "Track request status in real time",
+      "Rate and review after completion",
+      "Schedule recurring medicine & grocery care",
     ],
   },
   {
-    label: "Volunteer",
-    gradient: "from-emerald-500 to-emerald-700",
-    light: "bg-emerald-50 border-emerald-100",
-    heading: "text-emerald-700",
+    label: "For helpers",
+    role: "Volunteer",
     items: [
-      "View nearby requests by priority on dashboard",
+      "See nearby requests by priority",
       "Accept and complete assigned tasks",
-      "Build trust score through great performance",
-      "Receive push notifications and reminders",
-      "Get ranked by reliability on leaderboard",
+      "Build a trust score through reliability",
+      "Receive calm push notifications",
+      "Climb the reliability leaderboard",
     ],
   },
   {
-    label: "Admin",
-    gradient: "from-purple-500 to-purple-700",
-    light: "bg-purple-50 border-purple-100",
-    heading: "text-purple-700",
+    label: "For operators",
+    role: "Admin",
     items: [
-      "Verify & approve volunteer registrations",
-      "Monitor all system activity and analytics",
-      "Manage trust scores and feedback logs",
-      "Block misuse accounts immediately",
-      "Access full request and user dashboard",
+      "Verify & approve volunteer sign-ups",
+      "Monitor system activity and analytics",
+      "Manage trust scores and feedback",
+      "Block misused accounts instantly",
+      "Access the full request dashboard",
     ],
   },
 ];
@@ -74,163 +64,148 @@ const roles = [
 const Home = () => {
   const { user } = useAuth();
 
+  const dashHref =
+    user?.role === "admin" ? "/admin/dashboard" :
+    user?.role === "volunteer" ? "/volunteer/dashboard" :
+    "/user/dashboard";
+
   return (
-    <div className="overflow-x-hidden">
+    <div className="bg-canvas overflow-x-hidden">
 
-      {/* HERO */}
-      <section className="relative bg-hero-gradient text-white overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-32 -right-32 w-96 h-96 bg-primary-400/20 rounded-full blur-3xl" />
-          <div className="absolute top-1/2 -left-24 w-80 h-80 bg-primary-300/10 rounded-full blur-3xl" />
-          <div
-            className="absolute inset-0 opacity-10"
-            style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.5) 1px, transparent 1px)", backgroundSize: "32px 32px" }}
-          />
-        </div>
+      {/* ── HERO ── */}
+      <section className="relative">
+        <div className="container-xl pt-24 pb-20 sm:pt-32 sm:pb-28">
+          <p className="eyebrow animate-fade-up">
+            <span className="inline-block w-6 h-px bg-slate-300" />
+            Volunteer Care Network
+          </p>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-36">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-primary-100 text-xs font-semibold mb-6 animate-fade-in">
-              <HiHeart className="text-rose-400 animate-pulse" />
-              Healthcare 
-            </div>
+          <h1 className="mt-8 font-display font-light text-ink tracking-tightest leading-[0.98] text-5xl sm:text-7xl lg:text-[5.5rem] max-w-4xl animate-fade-up" style={{ animationDelay: "0.05s" }}>
+            Care, reimagined<br className="hidden sm:block" />
+            <span className="italic text-slate-400"> for everyone.</span>
+          </h1>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 animate-fade-up">
-              Health &amp; Care  Through{" "}
-              <span className="text-primary-300">Trusted Volunteers</span>
-            </h1>
+          <p className="mt-8 max-w-xl text-lg sm:text-xl text-slate-500 font-light leading-relaxed animate-fade-up" style={{ animationDelay: "0.12s" }}>
+            Nearby, verified volunteers for medicine delivery, hospital assistance
+            and daily care — matched in minutes, secured with OTP authentication.
+          </p>
 
-            <p className="text-lg sm:text-xl text-primary-100/90 mb-10 leading-relaxed max-w-2xl animate-fade-up" style={{ animationDelay: "0.1s" }}>
-              nearby volunteers for medicine delivery, hospital assistance,
-             help, and daily care services secured with OTP authentication.
-            </p>
-
-            <div className="flex flex-wrap gap-3 animate-fade-up" style={{ animationDelay: "0.2s" }}>
-              {!user ? (
-                <>
-                  <Link
-                    to="/register"
-                    className="inline-flex items-center gap-2 bg-white text-primary-700 px-7 py-3.5 rounded-xl font-semibold hover:bg-primary-50 transition-all duration-200 shadow-soft-xl hover:-translate-y-0.5"
-                  >
-                    Get Started Free <HiArrowRight />
-                  </Link>
-                  <Link
-                    to="/login"
-                    className="inline-flex items-center gap-2 border border-white/30 text-white px-7 py-3.5 rounded-xl font-semibold hover:bg-white/10 transition-all duration-200 backdrop-blur-sm"
-                  >
-                    logggggg In
-                  </Link>
-                </>
-              ) : (
-                <Link
-                  to={user.role === "admin" ? "/admin/dashboard" : user.role === "volunteer" ? "/volunteer/dashboard" : "/user/dashboard"}
-                  className="inline-flex items-center gap-2 bg-white text-primary-700 px-7 py-3.5 rounded-xl font-semibold hover:bg-primary-50 transition-all shadow-soft-xl hover:-translate-y-0.5"
-                >
-                  Go to Dashboard <HiArrowRight />
+          <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-5 animate-fade-up" style={{ animationDelay: "0.2s" }}>
+            {!user ? (
+              <>
+                <Link to="/register" className="btn-xl btn-primary group">
+                  Get started
+                  <HiArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
-              )}
+                <Link to="/login" className="link-underline text-sm">
+                  Sign in
+                </Link>
+              </>
+            ) : (
+              <Link to={dashHref} className="btn-xl btn-primary group">
+                Go to dashboard
+                <HiArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
+              </Link>
+            )}
+          </div>
+
+          <div className="mt-16 flex flex-wrap gap-x-8 gap-y-2 text-sm text-slate-400 font-light animate-fade-up" style={{ animationDelay: "0.28s" }}>
+            {["OTP secured", "Geolocation matching", "Priority queue", "Real-time tracking"].map((t) => (
+              <span key={t} className="flex items-center gap-2">
+                <span className="w-1 h-1 rounded-full bg-teal-700" /> {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── STATS — ruled band ── */}
+      <section className="border-y border-slate-200">
+        <div className="container-xl">
+          <dl className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-slate-200">
+            {stats.map((s, i) => (
+              <div key={s.label} className={`py-12 ${i % 2 === 1 ? "pl-8" : "pl-0 lg:pl-8"} ${i === 0 ? "lg:pl-0" : ""}`}>
+                <dt className="font-display text-4xl sm:text-5xl font-light text-ink tracking-tightest">{s.value}</dt>
+                <dd className="mt-2 text-xs uppercase tracking-[0.18em] text-slate-400">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* ── FEATURES ── */}
+      <section className="section">
+        <div className="container-xl">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Platform</p>
+            <h2 className="section-title mt-5">Built for reliability and trust.</h2>
+            <p className="section-subtitle mt-6">
+              Every detail is engineered to make care dependable — from how people sign in
+              to how the right volunteer arrives at the right moment.
+            </p>
+          </div>
+
+          <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-slate-200">
+            {features.map((f) => (
+              <div key={f.k} className="group p-8 sm:p-10 border-b border-r border-slate-200 transition-colors duration-300 hover:bg-white">
+                <span className="font-display text-sm text-slate-300 group-hover:text-teal-700 transition-colors">{f.k}</span>
+                <h3 className="mt-6 font-display text-2xl font-light text-ink tracking-tight">{f.title}</h3>
+                <p className="mt-3 text-sm text-slate-500 font-light leading-relaxed">{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── HOW IT WORKS ── */}
+      <section className="section bg-white border-y border-slate-200">
+        <div className="container-xl">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div className="max-w-xl">
+              <p className="eyebrow">The process</p>
+              <h2 className="section-title mt-5">From request to relief,<br />in four steps.</h2>
             </div>
-
-            <div className="mt-10 flex flex-wrap gap-5 text-primary-200 text-sm animate-fade-up" style={{ animationDelay: "0.3s" }}>
-              {["OTP Secured", "Geolocation Matching", "Priority Queue", "Real-Time Tracking"].map((t) => (
-                <span key={t} className="flex items-center gap-1.5">
-                  <HiCheckCircle className="text-emerald-400" /> {t}
-                </span>
-              ))}
-            </div>
+            {!user && (
+              <Link to="/register" className="link-underline text-sm self-start lg:self-auto">
+                Start now <HiArrowUpRight />
+              </Link>
+            )}
           </div>
-        </div>
 
-        <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-none">
-          <svg viewBox="0 0 1440 60" className="w-full h-12 sm:h-16 fill-slate-50" preserveAspectRatio="none">
-            <path d="M0,60 C360,0 1080,60 1440,20 L1440,60 Z" />
-          </svg>
-        </div>
-      </section>
-
-      {/* STATS */}
-      <section className="bg-slate-50 pt-8 pb-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-            {stats.map((s) => (
-              <div key={s.label} className="card flex flex-col items-center text-center p-5 sm:p-6">
-                <s.icon className={`text-3xl mb-2 ${s.color}`} />
-                <p className="font-display text-3xl font-extrabold text-slate-900">{s.value}</p>
-                <p className="text-sm text-slate-500 mt-1">{s.label}</p>
-              </div>
+          <ol className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200 border border-slate-200">
+            {steps.map((s) => (
+              <li key={s.num} className="bg-white p-8 sm:p-10">
+                <span className="font-display text-3xl font-light text-slate-300">{s.num}</span>
+                <hr className="rule my-6" />
+                <h3 className="font-display text-xl font-light text-ink tracking-tight">{s.title}</h3>
+                <p className="mt-3 text-sm text-slate-500 font-light leading-relaxed">{s.desc}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* FEATURES */}
-      <section className="section bg-white">
+      {/* ── ROLES ── */}
+      <section className="section">
         <div className="container-xl">
-          <div className="text-center mb-14">
-            <p className="text-primary-600 text-sm font-semibold uppercase tracking-widest mb-3">Platform Features</p>
-            <h2 className="section-title mb-4">Built for Reliability &amp; Trust</h2>
-            <p className="section-subtitle max-w-2xl mx-auto">
-              Every feature is engiaaaaaaaaaaaaaddddddddddddddddddddddddddddddddddddddddeer coordination.
+          <div className="max-w-2xl">
+            <p className="eyebrow">Three roles</p>
+            <h2 className="section-title mt-5">One shared mission.</h2>
+            <p className="section-subtitle mt-6">
+              Every participant has a clear purpose. Together they form a reliable,
+              accountable network of care.
             </p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((f, i) => (
-              <div key={i} className="card-hover p-6">
-                <div className={`inline-flex items-center justify-center w-12 h-12 rounded-2xl mb-5 ${f.color}`}>
-                  <f.icon className="text-2xl" />
-                </div>
-                <h3 className="font-display text-base font-bold text-slate-800 mb-2">{f.title}</h3>
-                <p className="text-sm text-slate-500 leading-relaxed">{f.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* HOW IT WORKS */}
-      <section className="section bg-slate-50">
-        <div className="container-xl">
-          <div className="text-center mb-14">
-            <p className="text-primary-600 text-sm font-semibold uppercase tracking-widest mb-3">Simple Process</p>
-            <h2 className="section-title mb-4">How It Works</h2>
-            <p className="section-subtitle max-w-xl mx-auto">
-              From registration to task completion in four clear steps.
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {steps.map((s, i) => (
-              <div key={i} className="card flex flex-col items-center text-center p-6">
-                <div className="w-16 h-16 bg-hero-gradient rounded-2xl flex items-center justify-center text-white font-display font-bold text-lg mb-5 shadow-glow">
-                  {s.num}
-                </div>
-                <h3 className="font-display font-bold text-slate-800 mb-2">{s.title}</h3>
-                <p className="text-sm text-slate-500 leading-relaxed">{s.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ROLES */}
-      <section className="section bg-white">
-        <div className="container-xl">
-          <div className="text-center mb-14">
-            <p className="text-primary-600 text-sm font-semibold uppercase tracking-widest mb-3">Three Roles</p>
-            <h2 className="section-title mb-4">One Shared Mission</h2>
-            <p className="section-subtitle max-w-xl mx-auto">
-              Every stakeholder has a clear purpose — together we build a reliable care ecosystem.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="mt-16 grid md:grid-cols-3 gap-10">
             {roles.map((r) => (
-              <div key={r.label} className={`card-hover border p-6 ${r.light}`}>
-                <div className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-bold mb-5 bg-gradient-to-r ${r.gradient} text-white shadow-soft-sm`}>
-                  {r.label}
-                </div>
-                <ul className="space-y-2.5">
+              <div key={r.role} className="pt-8 border-t-2 border-ink">
+                <p className="text-xs uppercase tracking-[0.18em] text-slate-400">{r.label}</p>
+                <h3 className="mt-2 font-display text-3xl font-light text-ink tracking-tight">{r.role}</h3>
+                <ul className="mt-8 space-y-4">
                   {r.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-slate-600">
-                      <HiCheckCircle className={`mt-0.5 flex-shrink-0 text-base ${r.heading}`} />
+                    <li key={item} className="flex items-start gap-3 text-sm text-slate-600 font-light">
+                      <span className="mt-2 w-1 h-1 rounded-full bg-teal-700 flex-shrink-0" />
                       {item}
                     </li>
                   ))}
@@ -241,35 +216,26 @@ const Home = () => {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="section bg-hero-gradient relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary-400/20 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-cyan-400/15 rounded-full blur-3xl" />
-        </div>
-        <div className="container-xl relative text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-primary-100 text-xs font-semibold mb-6">
-            <HiHeart className="text-rose-400" /> Join the Movement
-          </div>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white mb-5">
-            Ready to Make a Difference?
+      {/* ── CTA — single dark moment ── */}
+      <section className="bg-hero-gradient text-white">
+        <div className="container-xl py-28 sm:py-36 text-center">
+          <p className="text-xs uppercase tracking-[0.22em] text-white/40">Join the network</p>
+          <h2 className="mt-8 font-display font-light tracking-tightest leading-[1.02] text-4xl sm:text-6xl">
+            Ready to make<br />
+            <span className="italic text-white/60">a difference?</span>
           </h2>
-          <p className="text-primary-100/90 text-lg mb-10 max-w-xl mx-auto">
-            Whether you need help or want to give it — register today and become part of a trusted care network.
+          <p className="mt-8 max-w-md mx-auto text-white/60 font-light leading-relaxed">
+            Whether you need help or want to give it — join today and become part
+            of a trusted circle of care.
           </p>
+
           {!user && (
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                to="/register"
-                className="inline-flex items-center justify-center gap-2 bg-white text-primary-700 px-8 py-4 rounded-xl font-semibold hover:bg-primary-50 transition shadow-soft-xl hover:-translate-y-0.5"
-              >
-                Become a Volunteer <HiArrowRight />
+            <div className="mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
+              <Link to="/register" className="btn-xl bg-white text-ink hover:bg-white/90 hover:-translate-y-0.5 transition-all">
+                Become a volunteer <HiArrowRight />
               </Link>
-              <Link
-                to="/register"
-                className="inline-flex items-center justify-center gap-2 border border-white/30 text-white px-8 py-4 rounded-xl font-semibold hover:bg-white/10 transition backdrop-blur-sm"
-              >
-                I Need Help
+              <Link to="/register" className="text-sm text-white/70 hover:text-white relative after:absolute after:left-0 after:-bottom-1 after:h-px after:w-full after:bg-white after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300">
+                I need help
               </Link>
             </div>
           )}

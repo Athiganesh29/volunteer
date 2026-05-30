@@ -4,43 +4,44 @@ import { Link } from "react-router-dom";
 
 const Layout = ({ children }) => {
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen bg-canvas flex flex-col">
       <Navbar />
       <main className="flex-1">{children}</main>
-      <footer className="bg-slate-900 text-slate-400">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-10">
+      <footer className="bg-canvas border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 py-16">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             {/* Brand */}
-            <div className="lg:col-span-1">
-              <div className="flex items-center gap-2.5 mb-4">
-                <div className="w-8 h-8 bg-hero-gradient rounded-lg flex items-center justify-center">
-                  <HiHeart className="text-white text-base" />
+            <div className="lg:col-span-2 max-w-sm">
+              <div className="flex items-center gap-2.5 mb-5">
+                <div className="w-8 h-8 bg-hero-gradient rounded-md flex items-center justify-center">
+                  <HiHeart className="text-white text-sm" />
                 </div>
-                <span className="font-display font-bold text-white text-lg">Health<span className="text-primary-400">Care</span></span>
+                <span className="font-display text-xl text-ink">care<span className="italic text-teal-700">connect</span></span>
               </div>
-              <p className="text-sm leading-relaxed mb-4">
-                OTP-secured volunteer network connecting those in need with verified caregivers nearby.
+              <p className="text-sm font-light leading-relaxed text-slate-500 mb-5">
+                An OTP-secured volunteer network connecting those in need with
+                verified caregivers nearby.
               </p>
-              <div className="space-y-1.5 text-sm">
-                <div className="flex items-center gap-2"><HiMail className="text-primary-400" /> support@healthcare.com</div>
-                <div className="flex items-center gap-2"><HiPhone className="text-primary-400" /> 9999999999 (Demo)</div>
+              <div className="space-y-2 text-sm font-light text-slate-500">
+                <div className="flex items-center gap-2.5"><HiMail className="text-slate-400" /> support@careconnect.com</div>
+                <div className="flex items-center gap-2.5"><HiPhone className="text-slate-400" /> 9999999999 (Demo)</div>
               </div>
             </div>
 
             {/* Quick links */}
             <div>
-              <h4 className="text-white font-semibold text-sm mb-4 uppercase tracking-wider">Platform</h4>
-              <ul className="space-y-2.5 text-sm">
-                {[["Home", "/"], ["Login", "/login"], ["Register", "/register"]].map(([label, path]) => (
-                  <li key={label}><Link to={path} className="hover:text-primary-400 transition">{label}</Link></li>
+              <h4 className="text-[11px] text-slate-400 font-medium mb-5 uppercase tracking-[0.18em]">Platform</h4>
+              <ul className="space-y-3 text-sm font-light">
+                {[["Home", "/"], ["Sign in", "/login"], ["Register", "/register"]].map(([label, path]) => (
+                  <li key={label}><Link to={path} className="text-slate-500 hover:text-ink transition">{label}</Link></li>
                 ))}
               </ul>
             </div>
 
             {/* Roles */}
             <div>
-              <h4 className="text-white font-semibold text-sm mb-4 uppercase tracking-wider">Roles</h4>
-              <ul className="space-y-2.5 text-sm">
+              <h4 className="text-[11px] text-slate-400 font-medium mb-5 uppercase tracking-[0.18em]">Roles</h4>
+              <ul className="space-y-3 text-sm font-light text-slate-500">
                 <li>User — Request services</li>
                 <li>Volunteer — Accept tasks</li>
                 <li>Admin — Manage platform</li>
@@ -48,9 +49,9 @@ const Layout = ({ children }) => {
             </div>
           </div>
 
-          <div className="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-            <p>HealthCare Volunteer Network &copy; {new Date().getFullYear()} — All rights reserved.</p>
-            <p>OTP-Based Secure Volunteer System</p>
+          <div className="border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-light text-slate-400">
+            <p>CareConnect Volunteer Network &copy; {new Date().getFullYear()} — All rights reserved.</p>
+            <p>OTP-based secure volunteer system</p>
           </div>
         </div>
       </footer>
